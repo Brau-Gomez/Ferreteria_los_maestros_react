@@ -6,7 +6,9 @@ import Button from 'react-bootstrap/Button';
 import Table from 'react-bootstrap/Table';
 import { formatearDinero } from '@/utils/dinero.js';
 
-function BoletaAdmin({ boleta, onImprimir }) {
+// Si recibe acciones de estado (solo para el administrador), muestra los botones
+// para avanzar la orden; el vendedor solo consulta.
+function BoletaAdmin({ boleta, onImprimir, accionesEstado = [], onCambiarEstado, cambiandoEstado = false, errorEstado = '' }) {
   if (!boleta) {
     return (
       <Alert variant="warning">
@@ -45,6 +47,21 @@ function BoletaAdmin({ boleta, onImprimir }) {
             </div>
           )}
         </dl>
+        {onCambiarEstado && accionesEstado.length > 0 && (
+          <div className="admin-actions mb-3" aria-label="Cambiar estado de la orden">
+            {accionesEstado.map((accion) => (
+              <Button
+                key={accion.valor}
+                variant={accion.valor === 'CANCELLED' ? 'outline-danger' : 'primary'}
+                disabled={cambiandoEstado}
+                onClick={() => onCambiarEstado(accion.valor)}
+              >
+                {accion.etiqueta}
+              </Button>
+            ))}
+          </div>
+        )}
+        {errorEstado && <Alert variant="danger">{errorEstado}</Alert>}
         <Table responsive className="admin-table">
           <thead>
             <tr>

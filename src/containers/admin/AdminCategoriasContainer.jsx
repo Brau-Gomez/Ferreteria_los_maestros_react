@@ -1,7 +1,7 @@
 // Container de categorías del admin: valida, persiste y mantiene
 // coherentes los productos (al renombrar) y el catálogo (al eliminar) via API.
 // Solo renderiza GestionCategoriasAdmin.
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import GestionCategoriasAdmin from '@/components/organisms/admin/GestionCategoriasAdmin.jsx';
 import { useProductos } from '@/hooks/useProductos.js';
 import { useCategorias, useCrearCategoria, useActualizarCategoria, useEliminarCategoria } from '@/hooks/useProductos.js';
@@ -9,8 +9,8 @@ import { contarPorCategoria } from '@/utils/productos.js';
 import { validarCategoria } from '@/utils/validaciones/categorias.js';
 
 function AdminCategoriasContainer() {
-  const { categorias, isLoading: catLoading, refetch: refetchCategorias } = useCategorias();
-  const { productos, isLoading: prodLoading, refetch: refetchProductos } = useProductos();
+  const { categorias, refetch: refetchCategorias } = useCategorias();
+  const { productos, refetch: refetchProductos } = useProductos();
   
   const crearCategoriaMutation = useCrearCategoria();
   const actualizarCategoriaMutation = useActualizarCategoria();
@@ -21,11 +21,6 @@ function AdminCategoriasContainer() {
   const [valorEdicion, setValorEdicion] = useState('');
   const [error, setError] = useState('');
   const [mensaje, setMensaje] = useState('');
-
-  const loading = catLoading || prodLoading || 
-    crearCategoriaMutation.isPending || 
-    actualizarCategoriaMutation.isPending || 
-    eliminarCategoriaMutation.isPending;
 
   function avisar(nuevoError, nuevoMensaje) {
     setError(nuevoError);

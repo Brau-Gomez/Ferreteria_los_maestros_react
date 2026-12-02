@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './ProtectedRoute.jsx';
 import { useSesion } from '../hooks/useSesion.js';
-import { createWrapper } from '../test-utils.jsx';
 
 vi.mock('../hooks/useSesion.js', () => ({
   useSesion: vi.fn(),

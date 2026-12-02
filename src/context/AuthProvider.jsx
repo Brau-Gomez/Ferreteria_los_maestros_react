@@ -23,7 +23,7 @@ export function AuthProvider({ children }) {
         const usuarioData = await apiMe();
         setUsuario(normalizarUsuario(usuarioData));
         setIsAuthenticated(true);
-      } catch (error) {
+      } catch {
         // Token expirado o inválido, el interceptor intentará refresh
         sessionStorage.removeItem('accessToken');
         localStorage.removeItem('refreshToken');

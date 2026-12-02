@@ -21,10 +21,19 @@ describe('VistaOfertas', () => {
   });
 
   it('muestra el aviso y permite cerrarlo', () => {
-    const onCerrarAviso = vi.fn();
-    mostrar({ aviso: { ok: true, mensaje: 'Producto agregado.' }, onCerrarAviso });
-    expect(screen.getByText('Producto agregado.')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /close/i }));
-    expect(onCerrarAviso).toHaveBeenCalledTimes(1);
+    // El Alert cierra con una animación que deja un temporizador pendiente;
+    // con relojes falsos se completa dentro de la prueba y no después de que
+    // el entorno de pruebas se cierra (antes dejaba un error "document is not defined").
+    vi.useFakeTimers();
+    try {
+      const onCerrarAviso = vi.fn();
+      mostrar({ aviso: { ok: true, mensaje: 'Producto agregado.' }, onCerrarAviso });
+      expect(screen.getByText('Producto agregado.')).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: /close/i }));
+      expect(onCerrarAviso).toHaveBeenCalledTimes(1);
+      vi.runAllTimers();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

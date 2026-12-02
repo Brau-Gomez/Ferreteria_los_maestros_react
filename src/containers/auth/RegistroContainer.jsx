@@ -1,7 +1,7 @@
 // Container del registro: concentra el estado del formulario, la validación
 // y el guardado de la cuenta via API (backend hashea con BCrypt).
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import FormularioRegistro from '@/components/organisms/registro/FormularioRegistro.jsx';
 import { useRegiones, useComunas } from '@/hooks/useCatalogo.js';
 import { register as apiRegister } from '@/api/authApi.js';

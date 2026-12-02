@@ -142,7 +142,7 @@ export function CartProvider({ children }) {
   }
 
   // Confirma el pedido delegando al backend (CheckoutContainer usa API directa)
-  async function confirmarPedido(usuario, entrega, despacho) {
+  async function confirmarPedido(usuario, entrega, _despacho) {
     if (!usuario) {
       return {
         ok: false,

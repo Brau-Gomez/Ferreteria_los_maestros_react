@@ -7,8 +7,8 @@ import { useSesion } from '@/hooks/useSesion.js';
 import { productosCriticos } from '@/utils/admin.js';
 
 function AdminProductosContainer({ soloCriticos = false }) {
-  const { productos, isLoading } = useProductos();
-  const { usuario, isAuthenticated, loading: authLoading } = useSesion();
+  const { productos } = useProductos();
+  const { usuario, loading: authLoading } = useSesion();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

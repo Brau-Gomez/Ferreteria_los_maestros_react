@@ -17,7 +17,7 @@ const sinErrores = {};
 function CheckoutContainer() {
   const { items, total, isLoading: carritoLoading, refetch: refetchCarrito } = useCarritoQuery();
   const { usuario } = useSesion();
-  const { regiones, isLoading: regionesLoading } = useRegiones();
+  const { isLoading: regionesLoading } = useRegiones();
   const { comunas, isLoading: comunasLoading } = useComunas(1); // ID de Región de Coquimbo
   const crearOrdenMutation = useCrearOrden();
   const vaciarCarritoMutation = useVaciarCarrito();

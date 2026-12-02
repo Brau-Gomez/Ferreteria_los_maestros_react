@@ -1,7 +1,7 @@
 // Container del detalle de usuario del admin: busca el perfil por RUN,
 // arma su historial de compras y maneja la eliminación protegida via API.
 // Solo renderiza DetalleUsuarioAdmin.
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import DetalleUsuarioAdmin from '@/components/organisms/admin/DetalleUsuarioAdmin.jsx';
 import { useSesion } from '@/hooks/useSesion.js';
@@ -15,7 +15,7 @@ import AvisoNoEncontradoAdmin from '@/components/organisms/admin/AvisoNoEncontra
 function AdminUsuarioDetalleContainer() {
   const { run } = useParams();
   const navigate = useNavigate();
-  const { usuario: sesion, isAuthenticated, loading: authLoading } = useSesion();
+  const { usuario: sesion, loading: authLoading } = useSesion();
   
   // Usar hooks de API
   const { usuarios, isLoading: usuariosLoading, refetch: refetchUsuarios } = useUsuarios();

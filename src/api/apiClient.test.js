@@ -30,4 +30,24 @@ describe('apiClient', () => {
     await expect(apiClient.get('/orders', { adapter: responder401 })).rejects.toThrow('refresh vencido');
     expect(refresh).toHaveBeenCalledWith(expect.stringContaining('/auth/refresh'), { refreshToken: 'token-anterior' });
   });
+
+  it('guarda el refresh token nuevo y reintenta la petición con el access token nuevo', async () => {
+    localStorage.setItem('refreshToken', 'token-anterior');
+    vi.spyOn(axios, 'post').mockResolvedValue({
+      data: { accessToken: 'access-nuevo', refreshToken: 'refresh-nuevo' },
+    });
+    // Primera llamada: 401 (sesión vencida). Reintento: 200 con el token nuevo.
+    const adapter = vi.fn()
+      .mockImplementationOnce(responder401)
+      .mockImplementationOnce((config) => Promise.resolve({
+        data: { ok: true }, status: 200, statusText: 'OK', headers: {}, config,
+      }));
+
+    const respuesta = await apiClient.get('/orders', { adapter });
+
+    expect(respuesta.data).toEqual({ ok: true });
+    expect(localStorage.getItem('refreshToken')).toBe('refresh-nuevo');
+    expect(sessionStorage.getItem('accessToken')).toBe('access-nuevo');
+    expect(adapter.mock.calls[1][0].headers.Authorization).toBe('Bearer access-nuevo');
+  });
 });

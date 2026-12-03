@@ -78,9 +78,13 @@ apiClient.interceptors.response.use(
         if (!refreshToken) throw new Error('No refresh token');
 
         const response = await axios.post(`${API_URL}/auth/refresh`, { refreshToken });
-        const { accessToken } = response.data;
+        const { accessToken, refreshToken: nuevoRefreshToken } = response.data;
 
         sessionStorage.setItem('accessToken', accessToken);
+        // El backend rota el refresh token: revoca el usado y entrega uno nuevo, que es el que vale ahora.
+        if (nuevoRefreshToken) {
+          localStorage.setItem('refreshToken', nuevoRefreshToken);
+        }
         apiClient.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
         processQueue(null, accessToken);
 

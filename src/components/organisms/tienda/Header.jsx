@@ -31,7 +31,7 @@ function Header({
 
   return (
     <Navbar
-      expand="lg"
+      expand="xxl"
       variant="dark"
       sticky="top"
       collapseOnSelect
@@ -56,7 +56,7 @@ function Header({
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="nav-principal" />
         <Navbar.Collapse id="nav-principal">
-          <Form className="d-flex my-2 my-lg-0 ms-lg-auto" role="search" onSubmit={onBuscar}>
+          <Form className="d-flex my-2 my-xxl-0 ms-xxl-auto" role="search" onSubmit={onBuscar}>
             <Form.Control
               type="search"
               size="sm"
@@ -77,7 +77,7 @@ function Header({
               Buscar
             </Button>
           </Form>
-          <Nav className="ms-lg-2 align-items-lg-center text-nowrap">
+          <Nav className="ms-xxl-2 align-items-xxl-center text-nowrap">
             {/* NavLink marca con .active la página actual. */}
             <Nav.Link as={NavLink} to="/" end>
               Inicio

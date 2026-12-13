@@ -7,7 +7,7 @@ function SeccionNosotros() {
   return (
     <section id="nosotros" className="seccion-ancla py-5">
       <Container>
-        <Row className="g-5 align-items-center">
+        <Row className="g-4 g-lg-5 align-items-center">
           <Col lg={6}>
             <p className="eyebrow mb-2">Quiénes somos</p>
             <h2 className="mb-4">22 años junto a quienes construyen La Serena</h2>

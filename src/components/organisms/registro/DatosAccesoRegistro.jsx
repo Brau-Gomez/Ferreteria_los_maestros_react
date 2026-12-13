@@ -18,6 +18,7 @@ function DatosAccesoRegistro({ datos, errores, onCambio }) {
             error={errores.telefono}
             ayuda="Opcional, para coordinar despachos."
             type="tel"
+            autoComplete="tel"
             maxLength={15}
             placeholder="+56912345678"
             value={datos.telefono}

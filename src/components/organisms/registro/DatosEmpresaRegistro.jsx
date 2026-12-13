@@ -32,6 +32,7 @@ function DatosEmpresaRegistro({ datos, errores, onCambio }) {
             etiqueta="Razón social *"
             error={errores.empresaRazon}
             maxLength={100}
+            autoComplete="organization"
             value={datos.empresaRazon}
             onChange={alCambiar('empresaRazon')}
           />
@@ -44,6 +45,7 @@ function DatosEmpresaRegistro({ datos, errores, onCambio }) {
             error={errores.empresaDireccion}
             as="textarea"
             maxLength={300}
+            autoComplete="section-empresa street-address"
             value={datos.empresaDireccion}
             onChange={alCambiar('empresaDireccion')}
           />

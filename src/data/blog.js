@@ -36,7 +36,7 @@ export const articulosBlog = [
     detalleAlt: 'Rodillo aplicando pintura sobre un muro de concreto',
     video: {
       id: 'KgQEqkRyUSs',
-      titulo: 'Video: Así puedes renovar tu dormitorio y darle un estilo más moderno',
+            titulo: 'Video: cómo renovar y pintar los muros de un dormitorio',
     },
     secciones: [
       {

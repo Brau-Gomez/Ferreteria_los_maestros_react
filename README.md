@@ -1,200 +1,226 @@
 # 🔨 Ferretería Los Maestros — Frontend React
 
-Tienda online de la Ferretería Los Maestros (La Serena, Región de Coquimbo),
-reescrita como **SPA con React + Bootstrap**. Es la **Evaluación Parcial 2** del
-curso **DSY1104 — Desarrollo Fullstack II** (Grupo 6): la migración del sitio
-HTML5 original a componentes React reutilizables, conservando el *look & feel*
-del proyecto original pero rediseñado desde cero con Bootstrap.
+Tienda online y panel de administración de la **Ferretería Los Maestros** (La Serena,
+Región de Coquimbo). Es una **SPA en React + Bootstrap** que consume la API REST de
+microservicios Spring Boot a través de un API Gateway, con autenticación JWT y control
+de acceso por rol.
+
+Proyecto académico del curso **DSY1104 — Desarrollo Fullstack II** (DuocUC), Grupo 6,
+Evaluación Final Transversal.
+
+- Backend: <https://github.com/Brau-Gomez/ferreteria-backend>
 
 ## Stack tecnológico
 
-| Herramienta | Uso |
-|---|---|
-| **React 19 + Vite 8** | SPA con componentes funcionales y hooks |
-| **Bootstrap 5.3 + react-bootstrap 2.10** | Diseño responsivo. No se migró el CSS original: la paleta se mapeó a variables de Bootstrap en `src/theme.css` |
-| **React Router 7** | Navegación entre vistas y rutas protegidas por sesión y perfil |
-| **Leaflet + react-leaflet** | Mapa de ubicación de la tienda y cobertura de despacho |
-| **localStorage** | Persistencia simulada (catálogo, categorías, usuarios, carrito, pedidos y sesión) |
-| **Vitest + Testing Library** | Pruebas unitarias de utilidades, componentes y containers (entorno jsdom) y cobertura con `@vitest/coverage-v8` |
-| **oxlint** | Lint, con las reglas de hooks de React activadas |
-| **Node** | Pruebas de humo ejecutables (`scripts/smoke-test.mjs`) |
+| Herramienta                         | Uso                                                                                           |
+| ----------------------------------- | --------------------------------------------------------------------------------------------- |
+| **React 19 + Vite 8**               | SPA con componentes funcionales y hooks                                                       |
+| **Bootstrap 5.3 + react-bootstrap** | Diseño responsivo (celular, tablet y escritorio). La paleta del sitio está en `src/theme.css` |
+| **React Router 7**                  | Navegación y rutas protegidas por sesión y rol                                                |
+| **Axios**                           | Cliente HTTP con interceptores: agrega el token y renueva la sesión ante un 401               |
+| **TanStack Query**                  | Caché de las respuestas de la API, estados de carga y error, e invalidación tras cada cambio  |
+| **Leaflet + react-leaflet**         | Mapa de la tienda y de la cobertura de despacho                                               |
+| **Vitest + Testing Library**        | Pruebas unitarias en jsdom y cobertura con `@vitest/coverage-v8`                              |
+| **oxlint**                          | Lint, con las reglas de hooks de React                                                        |
 
-> Por indicación docente, las pruebas se implementan con **Vitest** en lugar de
-> Jasmine/Karma.
+> las pruebas se implementan con **Vitest**
 
 ## Puesta en marcha
 
+Requisitos: Node 22 (o 20.19 o superior) y el backend levantado (ver su README).
+
 ```bash
-npm install     # instalar dependencias
-npm run dev     # servidor de desarrollo → http://localhost:5173
+npm install
+cp .env.example .env   # en Windows: copy .env.example .env
+npm run dev            # http://localhost:5173
 ```
+
+Variables de entorno (`.env`):
+
+| Variable             | Descripción                                                                       |
+| -------------------- | --------------------------------------------------------------------------------- |
+| `VITE_API_URL`       | URL base de la API. Por defecto `http://localhost:8180/api` (el Gateway)          |
+| `VITE_DEMO_PASSWORD` | Clave que rellenan los botones de acceso demo (solo credenciales de demostración) |
 
 Otros comandos:
 
 ```bash
-npm run test                 # pruebas unitarias con Vitest
-npm run test:coverage        # pruebas + reporte de cobertura (carpeta coverage/)
-npm run build                # build de producción
-npm run preview              # servir el build generado
-npm run lint                 # linter
-node scripts/smoke-test.mjs  # 63 pruebas de humo de la lógica pura
+npm test                # pruebas unitarias con Vitest
+npm run test:coverage   # pruebas + cobertura (reporte HTML en coverage/)
+npm run build           # build de producción en dist/
+npm run preview         # servir el build generado
+npm run lint            # lint con oxlint
 ```
 
 ## Funcionalidades
 
 **Tienda (cliente)**
-- Portada con hero, sección Nosotros y blog con artículos completos.
-- Catálogo de 85 productos con filtros y búsqueda desde el encabezado.
-- Categorías (dinámicas, administrables) y página de ofertas con precio rebajado.
-- Detalle de producto y carrito, con panel lateral que se abre al agregar.
-- Checkout con elección de retiro en tienda o despacho, pago simulado (aprobado o
-  rechazado) y mapa de cobertura de despacho.
-- Ingreso y registro con validaciones (RUN módulo 11, dominios de correo, región y comuna).
-- Mi cuenta: perfil, historial de pedidos y cuenta corriente de contratistas.
-- Contacto con formulario y mapa de ubicación de la tienda.
 
-**Panel de administración (Administrador y Vendedor)**
-- Inicio con resumen, productos con stock crítico y CRUD de productos.
-- Órdenes con estado, detalle y boleta imprimible.
-- Reportes: resumen de ventas, productos más vendidos y ventas por categoría.
-- Gestión de categorías (renombrar actualiza los productos; no se puede borrar una
-  categoría en uso).
-- Gestión de usuarios con historial de compras, y perfil del usuario interno.
+- Portada con hero, sección Nosotros y blog con artículos completos y videos embebidos.
+- Catálogo con filtros por texto, categoría y stock, y buscador con sugerencias.
+- Categorías, ofertas, detalle de producto y carrito guardado en el backend.
+- Checkout con retiro en tienda o despacho (Región de Coquimbo), mapa de cobertura y
+  pago simulado con boleta.
+- Registro e ingreso con validaciones (RUN módulo 11, dominios de correo, contraseña,
+  región y comuna), autocompletar y mensajes de error bajo cada campo.
+- Mi cuenta: perfil, historial de pedidos y cuenta corriente del contratista.
+- Contacto con formulario validado y mapa de ubicación.
 
-**Zona de despacho.** El despacho cubre solo la **Región de Coquimbo** (La Serena,
-Coquimbo y Ovalle), por decisión del equipo según el alcance del negocio.
+**Panel de administración**
+
+- Administrador: CRUD de productos, categorías y usuarios; productos con stock
+  crítico; órdenes con cambio de estado desde la boleta; reportes de ventas.
+- Vendedor: solo lectura de productos y órdenes, y su perfil.
+
+## Rutas de la aplicación
+
+| Ruta                                    | Página                                                                       | Acceso                         |
+| --------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------ |
+| `/`                                     | Portada (hero, Nosotros y blog)                                              | Público                        |
+| `/productos`, `/productos/:codigo`      | Catálogo y detalle de producto                                               | Público                        |
+| `/categorias`, `/categorias/:categoria` | Categorías                                                                   | Público                        |
+| `/ofertas`                              | Productos en oferta                                                          | Público                        |
+| `/blog/:slug`                           | Artículo del blog con video                                                  | Público                        |
+| `/contacto`                             | Formulario y mapa                                                            | Público                        |
+| `/ingreso`, `/registro`                 | Inicio de sesión y registro                                                  | Público                        |
+| `/carrito`                              | Carrito de compras                                                           | Público (comprar exige sesión) |
+| `/checkout`                             | Datos de entrega y pago                                                      | Con sesión                     |
+| `/cuenta`                               | Perfil, pedidos y cuenta corriente                                           | Con sesión                     |
+| `/admin/...`                            | Panel: productos, críticos, órdenes, reportes, categorías, usuarios y perfil | Administrador y Vendedor       |
+
+## Roles y permisos
+
+| Acción en el panel                              | Administrador | Vendedor | Cliente / Contratista |
+| ----------------------------------------------- | :-----------: | :------: | :-------------------: |
+| Ver productos y órdenes en el panel             |      ✅       |    ✅    |           —           |
+| Crear, editar y eliminar productos y categorías |      ✅       |    —     |           —           |
+| Gestionar usuarios                              |      ✅       |    —     |           —           |
+| Cambiar el estado de una orden                  |      ✅       |    —     |           —           |
+| Ver reportes de ventas                          |      ✅       |    —     |           —           |
+
+El frontend oculta lo que cada rol no puede hacer, pero la regla la aplica el backend
+con `@PreAuthorize`: una petición sin permiso responde **403**.
+
+## Integración con el backend
+
+Toda la comunicación pasa por el API Gateway (`/api`). La capa de datos tiene tres
+niveles:
+
+1. **`src/api/apiClient.js`**: instancia de Axios. El interceptor de petición agrega
+   `Authorization: Bearer <accessToken>`. El interceptor de respuesta, ante un 401,
+   pide tokens nuevos a `/auth/refresh`, guarda el refresh token rotado y repite la
+   petición; si llegan varias peticiones a la vez, hace un solo refresh y las demás
+   esperan en cola.
+2. **`src/api/*Api.js`**: un archivo por recurso (productos, órdenes, usuarios,
+   carrito, catálogo, pagos, auth) que traduce los datos del backend al formato de la
+   interfaz.
+3. **`src/hooks/`**: hooks con TanStack Query (`useProductos`, `useOrdenes`,
+   `useCarrito`, `useUsuarios`, `useCatalogo`…). Las lecturas usan `useQuery` y las
+   escrituras `useMutation`, que invalidan las consultas afectadas.
+
+**Sesión y roles.** `AuthProvider` restaura la sesión al recargar la página
+consultando `/auth/me` con el token guardado. `ProtectedRoute` exige sesión y
+`AdminLayout` restringe el panel según el rol. La seguridad real está en el backend:
+el frontend solo adapta la interfaz al rol.
 
 ## Estructura del proyecto
 
 ```
 src/
-├── App.jsx               # Router + proveedores (sesión, carrito) + layout
-├── main.jsx              # CSS de Bootstrap + theme.css + montaje de la app
-├── theme.css             # Paleta del sitio original mapeada a variables Bootstrap
-├── setupTests.js         # Configuración de Vitest (jest-dom)
-├── components/           # Componentes presentacionales, organizados por Atomic Design
-│   ├── atoms/            #   Piezas mínimas (ImagenProducto, PrecioProducto, InsigniaEstado)
-│   ├── molecules/        #   Combinaciones simples (CampoFormulario, TarjetaProducto, TarjetaBlog…)
-│   ├── organisms/        #   Secciones completas, agrupadas por dominio
-│   │   ├── admin/        #     Panel (AdminLayout con control de acceso por perfil…)
-│   │   ├── blog/         #     Sección y detalle de artículos
-│   │   ├── carrito/      #     PanelCarrito, VistaCarrito, ListaCarrito
-│   │   ├── catalogo/     #     Grilla, filtros, ficha, categorías y ofertas
-│   │   ├── checkout/     #     Formulario, resumen, pago y mapa de despacho
-│   │   ├── cuenta/       #     Perfil, historial y cuenta corriente
-│   │   ├── registro/     #     Formularios de ingreso y registro
-│   │   └── tienda/       #     Header, Footer, Hero, Nosotros, Contacto
-│   ├── ProtectedRoute.jsx#   Ruta que exige sesión activa
-│   └── ScrollManager.jsx #   Scroll al cambiar de ruta y soporte de anclas (#nosotros, #blog)
-├── containers/           # Containers: estado, efectos, hooks y persistencia de cada vista,
-│                         # agrupados por dominio (admin, auth, blog, carrito, catalogo,
-│                         # checkout, contacto, cuenta, layout)
-├── context/              # Contextos y providers de sesión y carrito
-├── data/                 # Datos estáticos: productos.json, regiones, categorías, cobertura, blog
-├── hooks/                # Hooks custom: useSesion, useCarrito, useProductos
-├── pages/                # Plantillas por dominio (delgadas: delegan en un container)
-├── services/             # Capa de persistencia (almacenamiento.js, categorias.js)
-└── utils/                # Dinero, RUN, claves PBKDF2, carrito, reportes, estado de pedidos
-                          # y validaciones/ (subcarpeta)
-scripts/
-└── smoke-test.mjs        # Pruebas de humo ejecutables con Node
+├── App.jsx           # Router, proveedores y layout
+├── main.jsx          # Bootstrap, theme.css, QueryClient y montaje de la app
+├── theme.css         # Estilos del sitio (hoja de estilos externa)
+├── api/              # Cliente Axios con interceptores y un archivo por recurso
+├── components/       # Componentes presentacionales (Atomic Design)
+│   ├── atoms/        #   Piezas mínimas (ImagenProducto, PrecioProducto…)
+│   ├── molecules/    #   Combinaciones simples (CampoFormulario, TarjetaProducto…)
+│   ├── organisms/    #   Secciones completas por dominio (admin, blog, carrito,
+│   │                 #   catalogo, checkout, cuenta, registro, tienda)
+│   ├── ProtectedRoute.jsx
+│   └── ScrollManager.jsx
+├── containers/       # Estado, hooks y lógica de cada vista
+├── context/          # AuthProvider (sesión) y CartProvider (carrito)
+├── data/             # Contenido estático: blog, regiones, comunas, cobertura
+├── hooks/            # Hooks de datos con TanStack Query
+├── pages/            # Páginas por ruta (delegan en un container)
+├── test/             # Servidor falso para las pruebas
+└── utils/            # Dinero, RUN, carrito, boleta, reportes, estados y validaciones/
 ```
 
-### Arquitectura de componentes
+**Atomic Design.** Los componentes se organizan en átomos, moléculas y organismos; las
+páginas actúan como plantillas. Átomos y moléculas no leen datos ni usan contextos.
 
-**Atomic Design.** Los componentes de `components/` se organizan en átomos,
-moléculas y organismos; las páginas (`pages/`) actúan como plantillas de cada
-ruta. Los imports solo fluyen hacia abajo: una página usa organismos, un organismo
-usa moléculas y una molécula usa átomos. Átomos y moléculas nunca leen datos
-ni usan contextos.
+**Container/Presentational.** El container guarda el estado, usa los hooks y valida;
+el componente presentacional recibe datos y funciones por props y solo dibuja la
+interfaz. Por ejemplo: `pages/Carrito.jsx` → `CarritoContainer` → `VistaCarrito`.
 
-**Alias de imports.** Los módulos se importan con el alias `@` → `src/`
-(configurado en `vite.config.js` y `jsconfig.json`), por ejemplo
-`import { useCarrito } from '@/hooks/useCarrito'`.
+**Alias de imports.** `@` apunta a `src/` (configurado en `vite.config.js` y
+`jsconfig.json`).
 
-**Container/Presentational.** Cada vista con lógica se divide en dos capas:
+## Pruebas
 
-- El **container** (`src/containers/`) guarda el estado, usa los hooks y contextos
-  (`useCarrito`, `useSesion`, `useProductos`), consulta los servicios, valida y
-  persiste. No tiene markup propio.
-- Los **componentes presentacionales** (`src/components/`) reciben datos y
-  callbacks por props y solo dibujan la interfaz.
+- Las pruebas cubren utilidades, validaciones, la capa de API, hooks, contextos,
+  componentes, containers y páginas.
+- **Servidor falso** (`src/test/servidorFalso.js`): reemplaza el adaptador de Axios y
+  responde las mismas rutas y formatos que el backend, así se prueba el código real
+  de la API sin levantar los servicios. También permite simular errores.
+- **Mocks**: `vi.mock` y `vi.spyOn` para módulos y funciones del navegador
+  (por ejemplo `react-leaflet`, `window.confirm` y `window.print`).
+- El detalle de la cobertura está en el **Documento de cobertura de pruebas** del grupo.
 
-Ejemplos:
+## Datos y persistencia
 
-- `pages/Carrito.jsx` → `CarritoContainer` (estado, sesión y confirmación del
-  pedido) → `VistaCarrito` → `ListaCarrito` y `ResumenPedido`.
-- El encabezado y el panel lateral del carrito también siguen el patrón:
-  `HeaderContainer` → `Header` y `PanelCarritoContainer` → `PanelCarrito`.
-- La portada (`pages/Home.jsx`) solo ordena sus secciones:
-  `HeroPortada`, `SeccionNosotros` y `SeccionBlog` (que usa la molécula `TarjetaBlog`).
+Los datos viven en el backend: cada microservicio tiene su propia base PostgreSQL.
 
-Todas las vistas de cliente y de administración siguen este patrón.
+| Dato                                                  | Servicio que lo guarda |
+| ----------------------------------------------------- | ---------------------- |
+| Credenciales de acceso (hash BCrypt) y refresh tokens | `auth-service`         |
+| Perfiles, direcciones y cuenta corriente              | `user-service`         |
+| Productos, categorías, imágenes y stock               | `product-service`      |
+| Órdenes, pagos y boletas                              | `order-service`        |
+| Regiones, comunas y cobertura de despacho             | `catalog-service`      |
+| Carrito de cada usuario                               | `cart-service`         |
+
+En el navegador solo se guarda la sesión: el **access token** en `sessionStorage`
+(dura 15 minutos y se borra al cerrar la pestaña) y el **refresh token** en
+`localStorage` (dura 7 días y el backend lo rota en cada renovación). El contenido
+editorial del blog y los datos de cobertura del mapa están en `src/data/`.
 
 ## Cuentas de demostración
 
-Las tres cuentas usan la clave `demo123`.
+Las cuentas usan la clave `demo123` (si el backend no define otras en su `.env`).
 
-| Perfil | Correo | Alcance |
-|---|---|---|
-| Administrador | `admin@duoc.cl` | Todo el panel de administración |
-| Vendedor | `vendedor@profesor.duoc.cl` | Listado y detalle de productos (solo lectura), órdenes y su perfil |
-| Cliente | `cliente@gmail.com` | Compras, carrito y su cuenta |
+| Perfil        | Correo                      | Alcance                                          |
+| ------------- | --------------------------- | ------------------------------------------------ |
+| Administrador | `admin@duoc.cl`             | Todo el panel de administración                  |
+| Vendedor      | `vendedor@profesor.duoc.cl` | Productos y órdenes en solo lectura, y su perfil |
+| Cliente       | `cliente@gmail.com`         | Compras, carrito y su cuenta                     |
+| Contratista   | `contratista@gmail.com`     | Compras y cuenta corriente                       |
 
-## Persistencia
+## Evolución del proyecto
 
-`services/almacenamiento.js` actúa como fuente de datos simulada (similar a una
-base de datos) sobre `localStorage`, conservando las claves del proyecto original,
-por lo que **el sitio HTML original y esta versión comparten los mismos datos**:
-
-| Clave | Contenido |
-|---|---|
-| `ep1-products` | Catálogo de 85 productos (se siembra la primera vez) |
-| `ep1-categories` | Categorías del catálogo (administrables desde el panel) |
-| `ep1-users` | Usuarios registrados + perfiles de demostración |
-| `ep1-cart` | Carrito (producto completo + cantidad) |
-| `ep1-orders` | Pedidos |
-| `ep1-payments` | Abonos de la cuenta corriente de contratistas |
-| `ep1-user` | Sesión activa (`{ run }`) |
-
-## Estado del proyecto
-
-| Fase | Contenido | Estado |
-|---|---|---|
-| 0 | Setup React + Bootstrap, assets, Header/Footer | ✅ Listo |
-| 1 | Módulos base: datos, utilidades, validaciones, persistencia | ✅ Listo |
-| 2 | Contextos de sesión y carrito, hooks, rutas y layout reactivo | ✅ Listo |
-| 3 | Portada: hero, Nosotros y blog | ✅ Listo |
-| 4 | Catálogo con filtros + detalle de producto | ✅ Listo |
-| 5 | Carrito y panel lateral de compra | ✅ Listo |
-| 6 | Ingreso y Registro con validaciones | ✅ Listo |
-| 7 | Mi cuenta (perfil, pedidos, cuenta corriente) | ✅ Listo |
-| 8 | Contacto, artículos de blog y pulido final | ✅ Listo |
-| 9 | Checkout con pago simulado, categorías y ofertas | ✅ Listo |
-| 10 | Mapa de ubicación y cobertura de despacho (Leaflet) | ✅ Listo |
-| B | Panel de administración con roles: productos, órdenes, reportes, categorías, usuarios y perfil | ✅ Listo |
-| — | Atomic Design + Container/Presentational en todas las vistas | ✅ Listo |
-| — | Pruebas unitarias con Vitest | ✅ 115 archivos, 433 pruebas |
-| — | ERS V2 + documento de cobertura | ✅ Entregables del equipo |
+| Etapa                        | Contenido                                                                                                                     |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Evaluación Parcial 1         | Sitio en HTML5, CSS externo y JavaScript con validaciones                                                                     |
+| Evaluación Parcial 2         | Migración a React con Bootstrap, Atomic Design, Container/Presentational y pruebas con Vitest                                 |
+| Evaluación Parcial 3         | Integración con el backend de microservicios: API REST, JWT, roles y TanStack Query                                           |
+| Evaluación Final Transversal | Video embebido, autocompletar y sugerencias en formularios, accesibilidad de errores, despliegue en AWS y documentación final |
 
 ## Calidad
 
-- `npm run test`: **115 archivos y 433 pruebas** con **Vitest** y **Testing Library**
-  (entorno jsdom). Cubren la lógica pura (`utils/`), los servicios, los hooks, los
-  contextos, los átomos, moléculas y organismos, los containers y las páginas.
-- **Mocks:** se simulan módulos y funciones del navegador con `vi.mock` y `vi.spyOn`
-  (por ejemplo `react-leaflet`, el hook `useCarrito`, el módulo de pago,
-  `window.confirm`, `window.print` y `Storage.prototype.setItem`).
-- `npm run test:coverage`: reporte de cobertura con `@vitest/coverage-v8`.
-  Resultado global: **92,63 % sentencias, 83,68 % ramas, 94,76 % funciones y
-  93,99 % líneas**. Hooks, datos, páginas y `App.jsx` están al 100 %.
-- `npm run lint`: oxlint, sin errores.
-- `node scripts/smoke-test.mjs`: 63 pruebas de la lógica pura portada del original
-  (formato de RUN módulo 11, dinero en pesos, huella de claves PBKDF2, validaciones
-  de usuarios/productos/contacto, región y comunas, datos del blog).
+- `npm test`: pruebas unitarias con **Vitest** y **Testing Library** sobre utilidades,
+  servicios de API, hooks, contextos, componentes, containers y páginas.
+- `npm run test:coverage`: cobertura con `@vitest/coverage-v8` y reporte HTML navegable.
+- `npm run lint`: oxlint sin errores.
+- `npm run build`: build de producción sin errores.
+- Cada cambio se integra a `main` mediante Pull Request.
+
+## Despliegue
+
+En producción el build (`npm run build`) se sirve con **nginx** en una instancia
+**AWS EC2**. nginx entrega los archivos de `dist/` y reenvía las rutas `/api` al API
+Gateway, por lo que frontend y backend comparten el mismo origen.
 
 ---
 
-*Proyecto académico — DSY1104 Desarrollo Fullstack II, Evaluación Parcial 2.*
-
-**Integrantes (Grupo 6): Alejandro Maturana - Braulio Gomez**
+**Integrantes (Grupo 6): Alejandro Maturana · Braulio Gómez**

@@ -28,9 +28,10 @@ describe('ArticuloBlogDetalle', () => {
     render(<MemoryRouter><ArticuloBlogDetalle articulo={conVideo} /></MemoryRouter>);
     const iframe = screen.getByTitle('Video: cómo pintar');
     expect(iframe.tagName).toBe('IFRAME');
-    expect(iframe).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/abc123');
+    expect(iframe).toHaveAttribute('src', 'https://www.youtube.com/embed/abc123');
     expect(iframe).toHaveAttribute('allowfullscreen');
-    expect(screen.getByText('Video: cómo pintar', { selector: 'figcaption' })).toBeInTheDocument();
+    expect(screen.getByText('Video: cómo pintar', { selector: 'span' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver en YouTube' })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=abc123');
   });
   it('sin artículo muestra el aviso', () => {
     render(<MemoryRouter><ArticuloBlogDetalle /></MemoryRouter>);

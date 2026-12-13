@@ -35,8 +35,8 @@ export const articulosBlog = [
     bajada: 'Pintar sobre una superficie fría o húmeda destruye cualquier acabado en pocos meses. Esto es lo que hay que revisar antes de abrir el tarro.',
     detalleAlt: 'Rodillo aplicando pintura sobre un muro de concreto',
     video: {
-      id: '_d1yw5AOfm0',
-      titulo: 'Video: cómo preparar y pintar un muro con humedad',
+      id: 'KgQEqkRyUSs',
+      titulo: 'Video: Así puedes renovar tu dormitorio y darle un estilo más moderno',
     },
     secciones: [
       {
@@ -94,8 +94,8 @@ export const articulosBlog = [
     bajada: 'Torque, autonomía y peso: los tres factores que deciden cuál de los dos te conviene según el trabajo que hagas.',
     detalleAlt: 'Taladro inalámbrico perforando una pieza de madera',
     video: {
-      id: 'OcC9fG-NoaQ',
-      titulo: 'Video: cómo usar un taladro paso a paso',
+      id: '0XNHr6CEJHA',
+      titulo: 'Video: ¿cómo elegir un taladro y sus accesorios?',
     },
     secciones: [
       {

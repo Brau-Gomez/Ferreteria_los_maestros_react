@@ -19,6 +19,19 @@ describe('ArticuloBlogDetalle', () => {
     expect(container.querySelector('ul strong')).toHaveTextContent('Rodillo');
     expect(screen.getByText('Fin')).toBeInTheDocument();
   });
+  it('sin video no dibuja el iframe', () => {
+    const { container } = render(<MemoryRouter><ArticuloBlogDetalle articulo={articulo} /></MemoryRouter>);
+    expect(container.querySelector('iframe')).toBeNull();
+  });
+  it('con video embebe el iframe de YouTube con su título', () => {
+    const conVideo = { ...articulo, video: { id: 'abc123', titulo: 'Video: cómo pintar' } };
+    render(<MemoryRouter><ArticuloBlogDetalle articulo={conVideo} /></MemoryRouter>);
+    const iframe = screen.getByTitle('Video: cómo pintar');
+    expect(iframe.tagName).toBe('IFRAME');
+    expect(iframe).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/abc123');
+    expect(iframe).toHaveAttribute('allowfullscreen');
+    expect(screen.getByText('Video: cómo pintar', { selector: 'figcaption' })).toBeInTheDocument();
+  });
   it('sin artículo muestra el aviso', () => {
     render(<MemoryRouter><ArticuloBlogDetalle /></MemoryRouter>);
     expect(screen.getByRole('heading', { name: 'Artículo no encontrado' })).toBeInTheDocument();

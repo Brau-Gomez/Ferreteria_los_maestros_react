@@ -2,10 +2,31 @@
 import { Link } from 'react-router-dom';
 import Button from 'react-bootstrap/Button';
 import Container from 'react-bootstrap/Container';
+import Ratio from 'react-bootstrap/Ratio';
 
 function ItemLista({ item }) {
   const [destacado, resto] = item.split('|');
   return <li><strong>{destacado}</strong>{resto}</li>;
+}
+
+// Video de YouTube embebido y responsivo: Ratio mantiene la proporción 16:9
+// en cualquier ancho de pantalla, sin estilos en línea.
+function VideoArticulo({ video }) {
+  return (
+    <figure className="my-4">
+      <Ratio aspectRatio="16x9">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+          title={video.titulo}
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      </Ratio>
+      <figcaption className="small text-muted mt-2">{video.titulo}</figcaption>
+    </figure>
+  );
 }
 
 function ArticuloBlogDetalle({ articulo }) {
@@ -29,6 +50,7 @@ function ArticuloBlogDetalle({ articulo }) {
         <h1>{articulo.titulo}</h1>
         <p className="blog-detalle-bajada">{articulo.bajada}</p>
         <img className="blog-detalle-imagen" src={articulo.imagen} alt={articulo.detalleAlt} />
+        {articulo.video && <VideoArticulo video={articulo.video} />}
 
         {articulo.secciones.map((seccion) => (
           <section key={seccion.titulo}>

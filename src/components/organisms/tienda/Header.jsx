@@ -21,6 +21,7 @@ function Header({
   usuario,
   contador = 0,
   categorias = [],
+  sugerencias = [],
   busqueda = '',
   onCambiarBusqueda,
   onBuscar,
@@ -61,9 +62,17 @@ function Header({
               size="sm"
               placeholder="Buscar"
               aria-label="Buscar productos"
+              list="sugerencias-busqueda"
+              autoComplete="off"
               value={busqueda}
               onChange={(evento) => onCambiarBusqueda(evento.target.value)}
             />
+            {/* Sugerencias nativas del navegador: los nombres de productos. */}
+            <datalist id="sugerencias-busqueda">
+              {sugerencias.map((nombre) => (
+                <option key={nombre} value={nombre} />
+              ))}
+            </datalist>
             <Button type="submit" variant="warning" size="sm" className="ms-2">
               Buscar
             </Button>

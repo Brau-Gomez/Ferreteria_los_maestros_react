@@ -42,4 +42,32 @@ describe('CampoFormulario', () => {
     );
     expect(screen.getByText('Sin puntos ni guion.')).toBeInTheDocument();
   });
+
+  it('asocia la ayuda y el error al campo con aria-describedby', () => {
+    render(
+      <CampoFormulario
+        id="run"
+        etiqueta="RUN"
+        ayuda="Sin puntos ni guion."
+        error="RUN inválido."
+        value=""
+        onChange={() => {}}
+      />,
+    );
+    const campo = screen.getByLabelText('RUN');
+    expect(campo).toHaveAttribute('aria-describedby', 'run-ayuda run-error');
+    expect(campo).toHaveAccessibleDescription('Sin puntos ni guion. RUN inválido.');
+  });
+
+  it('sin ayuda ni error no agrega aria-describedby', () => {
+    render(<CampoFormulario id="nombre" etiqueta="Nombre" value="" onChange={() => {}} />);
+    expect(screen.getByLabelText('Nombre')).not.toHaveAttribute('aria-describedby');
+  });
+
+  it('pasa el autocompletado al control', () => {
+    render(
+      <CampoFormulario id="correo" etiqueta="Correo" autoComplete="email" value="" onChange={() => {}} />,
+    );
+    expect(screen.getByLabelText('Correo')).toHaveAttribute('autocomplete', 'email');
+  });
 });

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Header from '@/components/organisms/tienda/Header.jsx';
-import { useCategorias } from '@/hooks/useProductos.js';
+import { useCategorias, useProductos } from '@/hooks/useProductos.js';
 import { useSesion } from '@/hooks/useSesion.js';
 import { useCarrito } from '@/hooks/useCarrito.js';
 
@@ -11,6 +11,7 @@ function HeaderContainer() {
   const { usuario, salir } = useSesion();
   const { contador } = useCarrito();
   const { categorias } = useCategorias();
+  const { productos } = useProductos();
   const navigate = useNavigate();
   const [busqueda, setBusqueda] = useState('');
 
@@ -20,6 +21,9 @@ function HeaderContainer() {
     const texto = busqueda.trim();
     navigate(texto ? '/productos?q=' + encodeURIComponent(texto) : '/productos');
   }
+
+  // Sugerencias del buscador: nombres de productos sin repetir, en orden.
+  const sugerencias = [...new Set(productos.map((producto) => producto.nombre))].sort();
 
   // El original redirigía al ingreso tras cerrar sesión.
   function cerrarSesion() {
@@ -31,6 +35,7 @@ function HeaderContainer() {
       usuario={usuario}
       contador={contador}
       categorias={categorias}
+      sugerencias={sugerencias}
       busqueda={busqueda}
       onCambiarBusqueda={setBusqueda}
       onBuscar={buscar}

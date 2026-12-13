@@ -34,6 +34,10 @@ export const articulosBlog = [
     alt: 'Pared de concreto lista para pintar',
     bajada: 'Pintar sobre una superficie fría o húmeda destruye cualquier acabado en pocos meses. Esto es lo que hay que revisar antes de abrir el tarro.',
     detalleAlt: 'Rodillo aplicando pintura sobre un muro de concreto',
+    video: {
+      id: 'KgQEqkRyUSs',
+            titulo: 'Video: cómo renovar y pintar los muros de un dormitorio',
+    },
     secciones: [
       {
         titulo: 'Por qué la humedad arruina el acabado',
@@ -89,6 +93,10 @@ export const articulosBlog = [
     alt: 'Taladro inalámbrico sobre una mesa de trabajo',
     bajada: 'Torque, autonomía y peso: los tres factores que deciden cuál de los dos te conviene según el trabajo que hagas.',
     detalleAlt: 'Taladro inalámbrico perforando una pieza de madera',
+    video: {
+      id: '0XNHr6CEJHA',
+      titulo: 'Video: ¿cómo elegir un taladro y sus accesorios?',
+    },
     secciones: [
       {
         titulo: 'La pregunta correcta no es cuál es mejor',

@@ -19,6 +19,7 @@ function DatosPersonalesRegistro({ datos, errores, region, comunas, onCambio }) 
             etiqueta="Nombre *"
             error={errores.nombre}
             maxLength={50}
+            autoComplete="given-name"
             value={datos.nombre}
             onChange={alCambiar('nombre')}
           />
@@ -30,6 +31,7 @@ function DatosPersonalesRegistro({ datos, errores, region, comunas, onCambio }) 
             etiqueta="Apellidos *"
             error={errores.apellidos}
             maxLength={100}
+            autoComplete="family-name"
             value={datos.apellidos}
             onChange={alCambiar('apellidos')}
           />
@@ -54,6 +56,7 @@ function DatosPersonalesRegistro({ datos, errores, region, comunas, onCambio }) 
             etiqueta="Fecha de nacimiento"
             error={errores.fechaNacimiento}
             type="date"
+            autoComplete="bday"
             value={datos.fechaNacimiento}
             onChange={alCambiar('fechaNacimiento')}
           />
@@ -67,6 +70,7 @@ function DatosPersonalesRegistro({ datos, errores, region, comunas, onCambio }) 
             <Form.Label>Comuna *</Form.Label>
             <Form.Select
               value={datos.comuna}
+              autoComplete="address-level2"
               isInvalid={Boolean(errores.comuna)}
               onChange={alCambiar('comuna')}
             >
@@ -87,6 +91,7 @@ function DatosPersonalesRegistro({ datos, errores, region, comunas, onCambio }) 
             ayuda="Se usará como dirección de despacho."
             as="textarea"
             maxLength={300}
+            autoComplete="street-address"
             value={datos.direccion}
             onChange={alCambiar('direccion')}
           />

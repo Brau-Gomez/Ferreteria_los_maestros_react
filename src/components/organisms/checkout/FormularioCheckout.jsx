@@ -24,6 +24,7 @@ function FormularioCheckout({ datos, errores, comunas, onCambio, onEnviar }) {
               etiqueta="Nombre *"
               error={errores.nombre}
               maxLength={50}
+              autoComplete="given-name"
               value={datos.nombre}
               onChange={alCambiar('nombre')}
             />
@@ -34,6 +35,7 @@ function FormularioCheckout({ datos, errores, comunas, onCambio, onEnviar }) {
               etiqueta="Apellidos *"
               error={errores.apellidos}
               maxLength={100}
+              autoComplete="family-name"
               value={datos.apellidos}
               onChange={alCambiar('apellidos')}
             />
@@ -45,6 +47,7 @@ function FormularioCheckout({ datos, errores, comunas, onCambio, onEnviar }) {
           etiqueta="Correo *"
           error={errores.correo}
           maxLength={100}
+          autoComplete="email"
           value={datos.correo}
           onChange={alCambiar('correo')}
         />
@@ -70,6 +73,7 @@ function FormularioCheckout({ datos, errores, comunas, onCambio, onEnviar }) {
               etiqueta="Dirección *"
               error={errores.direccion}
               maxLength={300}
+              autoComplete="street-address"
               value={datos.direccion}
               onChange={alCambiar('direccion')}
             />
@@ -77,6 +81,7 @@ function FormularioCheckout({ datos, errores, comunas, onCambio, onEnviar }) {
               <Form.Label>Comuna *</Form.Label>
               <Form.Select
                 isInvalid={Boolean(errores.comuna)}
+                autoComplete="address-level2"
                 value={datos.comuna}
                 onChange={alCambiar('comuna')}
               >
@@ -101,6 +106,7 @@ function FormularioCheckout({ datos, errores, comunas, onCambio, onEnviar }) {
           error={errores.tarjeta}
           ayuda="Simulación: una tarjeta terminada en 0000 es rechazada."
           inputMode="numeric"
+          autoComplete="cc-number"
           maxLength={19}
           placeholder="4111 1111 1111 1111"
           value={datos.tarjeta}

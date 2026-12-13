@@ -49,4 +49,11 @@ describe('Header (presentacional)', () => {
     fireEvent.submit(screen.getByRole('search'));
     expect(onBuscar).toHaveBeenCalledTimes(1);
   });
+  it('ofrece los nombres de productos como sugerencias del buscador', () => {
+    const { container } = mostrar({ sugerencias: ['Cemento', 'Martillo'] });
+    const buscador = screen.getByLabelText('Buscar productos');
+    expect(buscador).toHaveAttribute('list', 'sugerencias-busqueda');
+    const opciones = container.querySelectorAll('#sugerencias-busqueda option');
+    expect([...opciones].map((opcion) => opcion.value)).toEqual(['Cemento', 'Martillo']);
+  });
 });

@@ -16,6 +16,7 @@ function FormularioContacto({ datos, errores, mensaje, onCambio, onEnviar }) {
             etiqueta="Nombre completo"
             required
             maxLength={100}
+            autoComplete="name"
             placeholder="Ej: Juan Pérez González"
             value={datos.nombre}
             error={errores.nombre}
@@ -28,6 +29,7 @@ function FormularioContacto({ datos, errores, mensaje, onCambio, onEnviar }) {
             type="email"
             required
             maxLength={100}
+            autoComplete="email"
             placeholder="Ej: nombre@duocuc.cl"
             value={datos.correo}
             error={errores.correo}

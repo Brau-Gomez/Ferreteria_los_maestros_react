@@ -13,7 +13,7 @@ function MapaDespacho({ comunaSeleccionada = '' }) {
         center={ubicacionTienda.posicion}
         zoom={10}
         scrollWheelZoom={false}
-        style={{ height: '320px', width: '100%' }}
+        className="mapa-despacho-contenedor"
         aria-label="Mapa de ubicación y cobertura de despacho"
       >
         <TileLayer
